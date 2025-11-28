@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Prescription #{{ prescription.id }}</h2>
+<p>Doctor: {{ prescription.doctor.username }}</p>
+<p>Patient: {{ prescription.patient.username }}</p>
+<p>Expires: {{ prescription.expires_at }}</p>
+
+{% if prescription.qr_code_image %}
+    <img src="{{ prescription.qr_code_image.url }}" alt="QR code">
+{% endif %}
+
+<ul>
+    {% for item in prescription.items.all %}
+    <li>
+        {{ item.medicine.name }} - {{ item.dosage }} - {{ item.frequency }} for {{ item.duration_days }} days
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

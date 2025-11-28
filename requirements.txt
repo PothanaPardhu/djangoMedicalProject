@@ -1,0 +1,10 @@
+Django>=4.2
+djangorestframework
+Pillow
+qrcode
+celery[redis]
+redis
+geopy
+django-environ
+django-cors-headers
+requests
